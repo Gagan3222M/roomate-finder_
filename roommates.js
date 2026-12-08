@@ -1,0 +1,451 @@
+export const VIBE_AXES = [
+  {
+    key: 'sleep',
+    label: 'Sleep Clock',
+    lowLabel: 'Early Bird (6am)',
+    highLabel: 'Night Owl (2am)',
+  },
+  {
+    key: 'tidiness',
+    label: 'Kitchen & Tidiness',
+    lowLabel: 'Lived-in Cozy',
+    highLabel: 'Spotless Minimalist',
+  },
+  {
+    key: 'social',
+    label: 'Social Battery',
+    lowLabel: 'Quiet Sanctuary',
+    highLabel: 'Dinner Party Host',
+  },
+  {
+    key: 'wfh',
+    label: 'Work-From-Home',
+    lowLabel: 'Out at Office',
+    highLabel: 'Full-Time Remote',
+  },
+  {
+    key: 'cooking',
+    label: 'Shared Meals & Cooking',
+    lowLabel: 'Takeout & Solo',
+    highLabel: 'Sunday Meal Prep',
+  },
+];
+
+export const DEFAULT_USER_VIBE = {
+  sleep: 45,
+  tidiness: 78,
+  social: 52,
+  wfh: 65,
+  cooking: 70,
+  maxBudget: 1650,
+  petFriendlyOnly: false,
+  hasPlaceOnly: false,
+};
+
+export const INITIAL_ROOMMATES = [
+  {
+    id: 'maya',
+    name: 'Maya Lin',
+    age: 26,
+    role: 'Product Designer',
+    neighborhood: 'Mission District',
+    city: 'San Francisco',
+    budget: 1450,
+    moveIn: 'Sep 1',
+    hasPlace: true,
+    roomTitle: 'Sunlit 2BR w/ Bay Window & Balcony',
+    petType: 'cat',
+    petNote: 'Lives with Miso, a polite tuxedo cat',
+    quote:
+      'I make cold brew in big batches for the house, keep shared counters spotless, and never take Zoom calls without headphones.',
+    greenFlags: ['Cold brew on tap', 'Zero-drama bill splitter', 'Respects closed doors'],
+    quirks: ['Waters 14 houseplants every Sunday', 'Watches F1 races with headphones'],
+    dealbreakers: ['No indoor smoking', 'Dishes washed same day'],
+    vibe: { sleep: 40, tidiness: 84, social: 48, wfh: 72, cooking: 74 },
+    sleepRange: [23, 7],
+    wfhHours: [9, 17],
+    socialHours: [18, 21],
+    icebreakers: [
+      'Ask about Miso the cat',
+      'Compare Sunday coffee rituals',
+      'See sunny 2BR balcony pics',
+    ],
+    autoReply:
+      "Hey! Just saw we matched — Miso approves already. Are you free for a quick 15-min coffee or video vibe check this week?",
+    theme: {
+      wall: '#F3E9D7',
+      accent: '#DF5E42',
+      secondary: '#1B3B2B',
+      sky: '#F9C9A7',
+      skin: '#E8B899',
+      hair: '#1E1D20',
+      shirt: '#1B3B2B',
+      hairStyle: 'bun',
+      glasses: true,
+      pet: 'cat',
+      motif: 'plants',
+    },
+  },
+  {
+    id: 'julian',
+    name: 'Julian Vance',
+    age: 28,
+    role: 'Audio Engineer',
+    neighborhood: 'Williamsburg',
+    city: 'Brooklyn',
+    budget: 1580,
+    moveIn: 'Aug 15',
+    hasPlace: false,
+    roomTitle: 'Team-up for 2BR Loft near McCarren',
+    petType: null,
+    petNote: 'Pet-friendly (happy to live with yours!)',
+    quote:
+      'Audio person who ironically loves a quiet apartment — everything I mix stays strictly in open-back studio headphones.',
+    greenFlags: ['Always uses headphones', 'Amazing taco Tuesday cook', 'Fixes squeaky hinges'],
+    quirks: ['Collects Japanese city-pop vinyl', 'Early morning runner'],
+    dealbreakers: ['No surprise overnight guests on weeknights', 'Keep hallway clear'],
+    vibe: { sleep: 34, tidiness: 76, social: 60, wfh: 45, cooking: 86 },
+    sleepRange: [22, 6],
+    wfhHours: [10, 15],
+    socialHours: [19, 22],
+    icebreakers: [
+      'Ask for his taco Tuesday recipe',
+      'Check out McCarren loft shortlist',
+      'Trade top 3 vinyl albums',
+    ],
+    autoReply:
+      "Yo! stoked we matched. I actually toured a 2BR two blocks from McCarren Park yesterday with huge natural light — want the walk-through notes?",
+    theme: {
+      wall: '#E8EFEA',
+      accent: '#E3A02B',
+      secondary: '#243B32',
+      sky: '#D6E8F2',
+      skin: '#D69974',
+      hair: '#2B221E',
+      shirt: '#DF5E42',
+      hairStyle: 'short',
+      glasses: false,
+      pet: null,
+      motif: 'vinyl',
+    },
+  },
+  {
+    id: 'elena',
+    name: 'Elena Rostova',
+    age: 25,
+    role: 'Biotech Researcher',
+    neighborhood: 'Cambridgeport',
+    city: 'Boston',
+    budget: 1320,
+    moveIn: 'Sep 1',
+    hasPlace: true,
+    roomTitle: 'Brick Brownstone 2BR w/ Eat-In Kitchen',
+    petType: null,
+    petNote: 'Allergic to cats, loves dogs',
+    quote:
+      'At the lab 8–6 most weekdays, so you practically get the living room to yourself during work hours. Big fan of cozy tea nights.',
+    greenFlags: ['Out of house 9-to-5', 'Super reliable rent auto-pay', 'Loves baking focaccia'],
+    quirks: ['Color-codes spice rack', 'Reads two books a week'],
+    dealbreakers: ['No cats due to allergies', 'Quiet after 11pm Sun–Thu'],
+    vibe: { sleep: 30, tidiness: 90, social: 42, wfh: 15, cooking: 78 },
+    sleepRange: [22, 6],
+    wfhHours: [],
+    socialHours: [19, 21],
+    icebreakers: [
+      'Ask about her brownstone kitchen',
+      'Claim the sunny back bedroom',
+      'Ask what focaccia topping is best',
+    ],
+    autoReply:
+      'Hi there! Our schedules look super complementary — especially since I work in-lab all day. Happy to show you the brownstone over FaceTime!',
+    theme: {
+      wall: '#F6ECE4',
+      accent: '#C95A42',
+      secondary: '#2E3B30',
+      sky: '#F7D8B6',
+      skin: '#F1CBB4',
+      hair: '#5A3222',
+      shirt: '#2E4C3C',
+      hairStyle: 'waves',
+      glasses: false,
+      pet: null,
+      motif: 'books',
+    },
+  },
+  {
+    id: 'mateo',
+    name: 'Mateo Rivera',
+    age: 27,
+    role: 'Urban Planner',
+    neighborhood: 'Silver Lake',
+    city: 'Los Angeles',
+    budget: 1490,
+    moveIn: 'Flexible',
+    hasPlace: true,
+    roomTitle: 'Mid-Century 2BR w/ Patio & Citrus Tree',
+    petType: 'dog',
+    petNote: 'Has Barnaby, a 4-year-old corgi',
+    quote:
+      'Comes with a sunny patio, a built-in espresso bar, and a corgi who greets you like you won the Nobel Prize every time you come home.',
+    greenFlags: ['Espresso machine free to use', 'Friendly corgi roommate', 'Chill weekend host'],
+    quirks: ['Sketches transit maps for fun', 'Weekend farmers market runs'],
+    dealbreakers: ['Must genuinely like dogs', 'Shared chore rotation'],
+    vibe: { sleep: 52, tidiness: 72, social: 74, wfh: 60, cooking: 68 },
+    sleepRange: [23, 7],
+    wfhHours: [9, 16],
+    socialHours: [18, 22],
+    icebreakers: [
+      'Demand a photo of Barnaby the corgi',
+      'Ask about the Silver Lake patio',
+      'Compare espresso beans',
+    ],
+    autoReply:
+      'Hola! Barnaby and I just saw your match. If you like iced lattes on a sunny patio, I think we are going to get along great.',
+    theme: {
+      wall: '#FBF0DD',
+      accent: '#DF5E42',
+      secondary: '#1F3B2E',
+      sky: '#FCE0A2',
+      skin: '#C88862',
+      hair: '#1B1A19',
+      shirt: '#E3A02B',
+      hairStyle: 'curly',
+      glasses: false,
+      pet: 'dog',
+      motif: 'coffee',
+    },
+  },
+  {
+    id: 'priya',
+    name: 'Priya Nair',
+    age: 29,
+    role: 'Climate Tech PM',
+    neighborhood: 'Capitol Hill',
+    city: 'Seattle',
+    budget: 1380,
+    moveIn: 'Oct 1',
+    hasPlace: false,
+    roomTitle: 'Seeking 2BR w/ Dishwasher & In-Unit Laundry',
+    petType: null,
+    petNote: 'Open to pets, loves calm spaces',
+    quote:
+      'Hybrid 3 days in office. Looking for a warm, respectful home where we can share a glass of wine on Fridays but never feel obligated to socialize.',
+    greenFlags: ['Zero passive-aggressiveness', 'Brings Costco paper goods', 'Super organized'],
+    quirks: ['Obsessed with cozy floor lamps', 'Always has chai spice ready'],
+    dealbreakers: ['In-unit laundry preferred', 'Clear guest notice 24h ahead'],
+    vibe: { sleep: 46, tidiness: 82, social: 54, wfh: 52, cooking: 72 },
+    sleepRange: [23, 7],
+    wfhHours: [9, 17],
+    socialHours: [18, 21],
+    icebreakers: [
+      'Ask for her homemade masala chai secret',
+      'Share favorite Capitol Hill blocks',
+      'Talk floor-lamp aesthetics',
+    ],
+    autoReply:
+      'Hey! Love your vibe score alignment. Are you leaning toward north Capitol Hill or closer to Volunteer Park?',
+    theme: {
+      wall: '#EAEFE8',
+      accent: '#D46246',
+      secondary: '#1B3B2B',
+      sky: '#CFE2DB',
+      skin: '#A86D4B',
+      hair: '#171516',
+      shirt: '#1B3B2B',
+      hairStyle: 'waves',
+      glasses: true,
+      pet: null,
+      motif: 'books',
+    },
+  },
+  {
+    id: 'noah',
+    name: 'Noah Sterling',
+    age: 24,
+    role: 'Editorial Photographer',
+    neighborhood: 'Logan Square',
+    city: 'Chicago',
+    budget: 1180,
+    moveIn: 'Sep 15',
+    hasPlace: true,
+    roomTitle: 'Greystone 3BR (1 Spot Open) w/ Sunroom',
+    petType: 'cat',
+    petNote: '1 sleepy senior cat named Pixel',
+    quote:
+      'Night owl creative who edits photos late with headphones on. Big believer in Sunday pancake mornings and shared Spotify playlists.',
+    greenFlags: ['Cheap greystone rent', 'Huge sunny sunroom', 'Always shares homemade pancakes'],
+    quirks: ['Shoots 35mm film', 'Keeps Polaroids of house dinners'],
+    dealbreakers: ['420-outside-only', 'Respect creative studio corner'],
+    vibe: { sleep: 82, tidiness: 60, social: 78, wfh: 75, cooking: 64 },
+    sleepRange: [1, 9],
+    wfhHours: [11, 18],
+    socialHours: [20, 24],
+    icebreakers: [
+      'Ask about the greystone sunroom',
+      'Request Sunday pancake specs',
+      'Check night-owl compatibility',
+    ],
+    autoReply:
+      'Hey! Awesome match — the sunroom gets unreal morning light if you want to turn half of it into your desk setup.',
+    theme: {
+      wall: '#EFE8DF',
+      accent: '#E07A3F',
+      secondary: '#263830',
+      sky: '#E5D3F0',
+      skin: '#E6B293',
+      hair: '#3A2820',
+      shirt: '#3C5949',
+      hairStyle: 'curly',
+      glasses: false,
+      pet: 'cat',
+      motif: 'vinyl',
+    },
+  },
+  {
+    id: 'claire',
+    name: 'Claire Beaumont',
+    age: 27,
+    role: 'Pastry Chef & Recipe Dev',
+    neighborhood: 'Lower Haight',
+    city: 'San Francisco',
+    budget: 1520,
+    moveIn: 'Sep 1',
+    hasPlace: false,
+    roomTitle: 'Hunting 2BR w/ Gas Stove & Big Counters',
+    petType: null,
+    petNote: 'No pets currently, fine with small pets',
+    quote:
+      'Up early for bakery shifts, asleep by 10pm. Perks of living with me: leftover cardamom buns and croissants literally every Thursday.',
+    greenFlags: ['Free artisan pastries weekly', 'Leaves kitchen sparkling', 'Ultra quiet at night'],
+    quirks: ['Has 3 sourdough starters', 'Owns 6 cast-iron skillets'],
+    dealbreakers: ['Must love butter aromas', 'Gas stove is non-negotiable'],
+    vibe: { sleep: 15, tidiness: 92, social: 45, wfh: 25, cooking: 96 },
+    sleepRange: [21, 5],
+    wfhHours: [13, 16],
+    socialHours: [17, 19],
+    icebreakers: [
+      'Reserve a Thursday cardamom bun',
+      'Discuss gas-stove apartment leads',
+      'Compare morning routines',
+    ],
+    autoReply:
+      "Bonjour! Promise I won't wake you at 5am — I make espresso in dead silence and leave warm croissants on the counter.",
+    theme: {
+      wall: '#FAF0E2',
+      accent: '#D96045',
+      secondary: '#1D3E2E',
+      sky: '#FFE0B5',
+      skin: '#F3D2BE',
+      hair: '#8A482B',
+      shirt: '#C8523B',
+      hairStyle: 'bun',
+      glasses: false,
+      pet: null,
+      motif: 'coffee',
+    },
+  },
+  {
+    id: 'devon',
+    name: 'Devon Brooks',
+    age: 30,
+    role: 'Staff Frontend Engineer',
+    neighborhood: 'East Austin',
+    city: 'Austin',
+    budget: 1400,
+    moveIn: 'Aug 20',
+    hasPlace: true,
+    roomTitle: 'Modern Duplex w/ Dedicated Dual-Office',
+    petType: 'dog',
+    petNote: 'Has Waffle, a chill golden mix',
+    quote:
+      'Built out the second living area into two ergonomic desk nooks with gigabit fiber. Chill, communicative, and great at keeping shared spaces calm.',
+    greenFlags: ['Gigabit fiber installed', 'Separate desk zones', 'Zero chore friction'],
+    quirks: ['Roasts own coffee beans', 'Plays acoustic guitar softly at 6pm'],
+    dealbreakers: ['No aggressive pets', 'Shared bi-weekly cleaner split'],
+    vibe: { sleep: 42, tidiness: 85, social: 55, wfh: 92, cooking: 60 },
+    sleepRange: [23, 7],
+    wfhHours: [9, 17],
+    socialHours: [18, 21],
+    icebreakers: [
+      'Ask about the dual-office setup',
+      'Say hi to Waffle the golden mix',
+      'Check out fiber speeds & duplex split',
+    ],
+    autoReply:
+      "Hey! Glad we matched — having two separate desk nooks makes WFH super easy. Want me to send over the floorplan?",
+    theme: {
+      wall: '#E8EEE9',
+      accent: '#E06348',
+      secondary: '#1B3B2B',
+      sky: '#CBE4D6',
+      skin: '#8C583B',
+      hair: '#151414',
+      shirt: '#2E5B43',
+      hairStyle: 'short',
+      glasses: true,
+      pet: 'dog',
+      motif: 'plants',
+    },
+  },
+];
+
+export function computeCompatibility(userVibe, roomie) {
+  const axes = VIBE_AXES.map((axis) => {
+    const u = userVibe[axis.key] ?? 50;
+    const r = roomie.vibe[axis.key] ?? 50;
+    const diff = Math.abs(u - r);
+    const score = Math.max(0, Math.round(100 - diff * 0.95));
+    return {
+      ...axis,
+      userVal: u,
+      roomieVal: r,
+      diff,
+      score,
+    };
+  });
+
+  const avgAxis = axes.reduce((acc, a) => acc + a.score, 0) / axes.length;
+  const budgetBonus = roomie.budget <= userVibe.maxBudget ? 4 : -10;
+  const raw = Math.round(Math.min(99, Math.max(54, avgAxis + budgetBonus)));
+
+  // Pick top reason
+  const sorted = [...axes].sort((a, b) => b.score - a.score);
+  const strongest = sorted[0];
+  const insight =
+    strongest.score >= 88
+      ? `Near-identical ${strongest.label.toLowerCase()} rhythm (${strongest.score}% aligned)`
+      : `Strongest synergy on ${strongest.label.toLowerCase()} (${strongest.score}%)`;
+
+  return {
+    overall: raw,
+    axes,
+    insight,
+  };
+}
+
+export const INITIAL_MATCHED_IDS = ['maya', 'mateo'];
+
+export const INITIAL_CHATS = {
+  maya: [
+    {
+      id: 'm1',
+      sender: 'them',
+      text: "Hey! Miso and I just saw your profile — love your tidiness & sleep alignment.",
+      time: '10:14 AM',
+    },
+    {
+      id: 'm2',
+      sender: 'them',
+      text: "The sunny Mission 2BR room opens Sep 1. Want to hop on a quick 10-min FaceTime tour?",
+      time: '10:15 AM',
+    },
+  ],
+  mateo: [
+    {
+      id: 'mt1',
+      sender: 'them',
+      text: "Barnaby (my corgi) officially voted yes on your vibe profile. Patio espresso awaits!",
+      time: 'Yesterday',
+    },
+  ],
+};
